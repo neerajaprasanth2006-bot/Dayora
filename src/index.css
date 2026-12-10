@@ -1,0 +1,426 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Dayora design tokens
+   These names become Tailwind classes, e.g. bg-canvas, text-muted,
+   border-line, bg-lilac-100, shadow-soft, font-display.
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+
+  --color-canvas: #f7f5fb;
+  --color-ink: #221c33;
+  --color-muted: #6f6885;
+  --color-line: #ebe6f4;
+
+  --color-lilac-50: #f6f3ff;
+  --color-lilac-100: #eee8ff;
+  --color-lilac-200: #e0d6ff;
+  --color-lilac-300: #cbbafd;
+  --color-lilac-400: #b099fa;
+  --color-lilac-500: #9578f5;
+  --color-lilac-600: #7f5ce8;
+  --color-lilac-700: #6c47cf;
+  --color-lilac-800: #593bab;
+  --color-lilac-900: #4a3389;
+
+  --color-mint-100: #e3f7ef;
+  --color-mint-500: #4fbf9a;
+  --color-mint-700: #256a52;
+  --color-peach-100: #fdeee0;
+  --color-peach-500: #e08f4f;
+  --color-peach-700: #8a5424;
+  --color-sky-100: #e8f1fe;
+  --color-sky-500: #5f95e3;
+  --color-sky-700: #3a6aa8;
+  --color-blush-100: #fdebf3;
+  --color-blush-500: #e07aa9;
+  --color-blush-700: #8d3f63;
+  --color-sand-100: #f8f1df;
+  --color-sand-500: #b8964d;
+  --color-sand-700: #7a5f24;
+
+  --shadow-soft: 0 1px 2px rgba(34, 28, 51, 0.04), 0 18px 40px -24px rgba(89, 59, 171, 0.28);
+  --shadow-lift: 0 2px 4px rgba(34, 28, 51, 0.06), 0 26px 54px -28px rgba(89, 59, 171, 0.38);
+  --shadow-glow: 0 40px 100px -50px rgba(108, 71, 207, 0.65);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color 450ms ease,
+      color 300ms ease;
+  }
+
+  ::selection {
+    background-color: var(--color-lilac-200);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lilac-500);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #ded5f0;
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    opacity: 0.4;
+    cursor: pointer;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Small helpers used across the landing page and app
+------------------------------------------------------------------- */
+.text-gradient {
+  background: linear-gradient(102deg, #7f5ce8 0%, #a98cf7 46%, #dd9fd1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(89, 59, 171, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(89, 59, 171, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 10%, transparent 78%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 10%, transparent 78%);
+}
+
+.bg-dots {
+  background-image: radial-gradient(rgba(89, 59, 171, 0.16) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ------------------------------------------------------------------
+   Motion — subtle, and disabled for people who prefer reduced motion
+------------------------------------------------------------------- */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-0.4deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-floaty {
+  animation: floaty 8s ease-in-out infinite;
+}
+.animate-floaty-slow {
+  animation: floaty 11s ease-in-out -4s infinite;
+}
+.animate-rise {
+  animation: rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-fade {
+  animation: fadeIn 0.2s ease-out both;
+}
+.animate-slide-in-left {
+  animation: slideInLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.animate-pop {
+  animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-d1 {
+  animation-delay: 0.08s;
+}
+.anim-d2 {
+  animation-delay: 0.16s;
+}
+.anim-d3 {
+  animation-delay: 0.24s;
+}
+.anim-d4 {
+  animation-delay: 0.32s;
+}
+.anim-d5 {
+  animation-delay: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-floaty,
+  .animate-floaty-slow,
+  .animate-rise,
+  .animate-fade,
+  .animate-pop,
+  .season-drift {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Seasonal themes
+   The Dayora identity (the palette in @theme above) stays the default.
+   Each theme overrides the same tokens, so every existing component
+   shifts colour without duplicating layout code.
+------------------------------------------------------------------- */
+
+:root {
+  --season-accent: #b099fa;
+  --season-accent-2: #7fc4b6;
+  --season-accent-3: #e9a3c3;
+  color-scheme: light;
+}
+
+[data-theme="spring"] {
+  --color-canvas: #f7faf6;
+  --color-ink: #212b25;
+  --color-muted: #637168;
+  --color-line: #e3ece3;
+
+  --color-lilac-50: #f7f5ff;
+  --color-lilac-100: #efeaff;
+  --color-lilac-200: #e2d8ff;
+  --color-lilac-300: #cdbcfd;
+  --color-lilac-400: #b3a0f7;
+  --color-lilac-500: #9b86ef;
+  --color-lilac-600: #8067d9;
+  --color-lilac-700: #6952ba;
+  --color-lilac-800: #564493;
+  --color-lilac-900: #453771;
+
+  --color-blush-100: #fde9f1;
+  --color-blush-500: #e28bb2;
+  --color-blush-700: #9c466d;
+  --color-mint-100: #e4f5e5;
+  --color-mint-500: #78bd86;
+  --color-mint-700: #2e6a3e;
+  --color-peach-100: #fdeee2;
+  --color-peach-500: #e09a62;
+  --color-peach-700: #89501f;
+  --color-sky-100: #eaf3fb;
+  --color-sky-500: #7aa9d6;
+  --color-sky-700: #35618c;
+  --color-sand-100: #f7f1de;
+  --color-sand-500: #c0a45f;
+  --color-sand-700: #776022;
+
+  --season-accent: #d98bad;
+  --season-accent-2: #8fbe8f;
+  --season-accent-3: #a78bfa;
+}
+
+[data-theme="summer"] {
+  --color-canvas: #fffaf2;
+  --color-ink: #36251b;
+  --color-muted: #74604f;
+  --color-line: #f1e5d5;
+
+  --color-lilac-50: #fff7ef;
+  --color-lilac-100: #ffead8;
+  --color-lilac-200: #ffd6b6;
+  --color-lilac-300: #f9bd8f;
+  --color-lilac-400: #f2a16a;
+  --color-lilac-500: #e8844f;
+  --color-lilac-600: #d76e3b;
+  --color-lilac-700: #b5562c;
+  --color-lilac-800: #914326;
+  --color-lilac-900: #743621;
+
+  --color-blush-100: #ffe9ee;
+  --color-blush-500: #ee86a6;
+  --color-blush-700: #a34465;
+  --color-mint-100: #fcf3cc;
+  --color-mint-500: #e5c45c;
+  --color-mint-700: #735510;
+  --color-peach-100: #ffeeda;
+  --color-peach-500: #ed9a5c;
+  --color-peach-700: #834a17;
+  --color-sky-100: #e9f4fd;
+  --color-sky-500: #6fa8dc;
+  --color-sky-700: #2f5c87;
+  --color-sand-100: #fdf0d2;
+  --color-sand-500: #d6ac50;
+  --color-sand-700: #745614;
+
+  --season-accent: #ef8b5f;
+  --season-accent-2: #f2c75f;
+  --season-accent-3: #ef8fae;
+}
+
+[data-theme="autumn"] {
+  --color-canvas: #fbf6f1;
+  --color-ink: #2f2321;
+  --color-muted: #6f5b55;
+  --color-line: #ecdfd6;
+
+  --color-lilac-50: #fbf3f6;
+  --color-lilac-100: #f4e3e9;
+  --color-lilac-200: #e9ccd6;
+  --color-lilac-300: #d8a7b8;
+  --color-lilac-400: #c57f95;
+  --color-lilac-500: #a95b75;
+  --color-lilac-600: #8f4560;
+  --color-lilac-700: #74314b;
+  --color-lilac-800: #5d273d;
+  --color-lilac-900: #481e30;
+
+  --color-blush-100: #f7e5e3;
+  --color-blush-500: #c87b74;
+  --color-blush-700: #8a453f;
+  --color-mint-100: #e8eee2;
+  --color-mint-500: #89a572;
+  --color-mint-700: #4a6339;
+  --color-peach-100: #f8e7d8;
+  --color-peach-500: #c87a45;
+  --color-peach-700: #83481f;
+  --color-sky-100: #e8edf1;
+  --color-sky-500: #7f98a8;
+  --color-sky-700: #3c5665;
+  --color-sand-100: #f7ead4;
+  --color-sand-500: #c99f5f;
+  --color-sand-700: #77581f;
+
+  --season-accent: #b4594a;
+  --season-accent-2: #c78b7a;
+  --season-accent-3: #7a4a5e;
+}
+
+[data-theme="winter"] {
+  --color-canvas: #f6f9fd;
+  --color-ink: #1f2837;
+  --color-muted: #5f6b7c;
+  --color-line: #e1e9f2;
+
+  --color-lilac-50: #f3f7ff;
+  --color-lilac-100: #e8efff;
+  --color-lilac-200: #d5e1fb;
+  --color-lilac-300: #b7ccf4;
+  --color-lilac-400: #93b0e9;
+  --color-lilac-500: #7393da;
+  --color-lilac-600: #5878c3;
+  --color-lilac-700: #455fa3;
+  --color-lilac-800: #364a80;
+  --color-lilac-900: #2a3a65;
+
+  --color-blush-100: #f2edfc;
+  --color-blush-500: #b4a5e6;
+  --color-blush-700: #6b57a4;
+  --color-mint-100: #e3f4f6;
+  --color-mint-500: #7dbfca;
+  --color-mint-700: #2d6470;
+  --color-peach-100: #f7f1e2;
+  --color-peach-500: #ccb276;
+  --color-peach-700: #76612b;
+  --color-sky-100: #e5f3fb;
+  --color-sky-500: #7db6dc;
+  --color-sky-700: #2d6388;
+  --color-sand-100: #eef1f5;
+  --color-sand-500: #a9b6c7;
+  --color-sand-700: #586777;
+
+  --season-accent: #9fc6e8;
+  --season-accent-2: #cfd9e8;
+  --season-accent-3: #c3b4ef;
+}
+
+@keyframes seasonDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(2px, -7px, 0) rotate(2deg);
+  }
+}
+
+.season-drift {
+  animation: seasonDrift 12s ease-in-out infinite;
+}
+.season-drift-slow {
+  animation: seasonDrift 18s ease-in-out -6s infinite;
+}

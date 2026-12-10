@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Dayora is a single-page app. The interactive dashboard preview lives
+# at /app and the public landing page at /.
